@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://jhwjcdmwjock"]
+[gd_scene format=3 uid="uid://jhwjcdmwjock"]
 
 [ext_resource type="Texture2D" uid="uid://lgf85tp7by6b" path="res://pet rock.png" id="1_6r1ml"]
 [ext_resource type="Script" uid="uid://brf4087cve03a" path="res://rock.gd" id="1_55vvm"]
@@ -12,7 +12,7 @@ bg_color = Color(1, 1, 1, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rklr"]
 bg_color = Color(0.35546875, 0.8791504, 1, 1)
 
-[node name="PetRock" type="Control"]
+[node name="PetRock" type="Control" unique_id=1852569883]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,49 +21,60 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_55vvm")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=470761650]
 layout_mode = 0
 offset_right = 720.0
 offset_bottom = 1280.0
 alignment = 1
 
-[node name="Rock" type="TextureRect" parent="VBoxContainer"]
+[node name="Rock" type="TextureRect" parent="VBoxContainer" unique_id=1173330931]
 custom_minimum_size = Vector2(300, 180)
 layout_mode = 2
 mouse_filter = 0
 texture = ExtResource("1_6r1ml")
 stretch_mode = 5
 
-[node name="MoodLabel" type="Label" parent="VBoxContainer"]
+[node name="MoodLabel" type="Label" parent="VBoxContainer" unique_id=1097350424]
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
 text = "Content Rock"
 horizontal_alignment = 1
 
-[node name="Buttons" type="HBoxContainer" parent="VBoxContainer"]
+[node name="Buttons" type="HBoxContainer" parent="VBoxContainer" unique_id=334490004]
 layout_mode = 2
 alignment = 1
 
-[node name="Feed" type="Button" parent="VBoxContainer/Buttons"]
+[node name="Feed" type="Button" parent="VBoxContainer/Buttons" unique_id=1288380706]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+text = "Feed"
+icon_alignment = 1
+expand_icon = true
 
-[node name="Clean" type="Button" parent="VBoxContainer/Buttons"]
+[node name="Clean" type="Button" parent="VBoxContainer/Buttons" unique_id=1209105647]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
+text = "Clean"
+expand_icon = true
 
-[node name="FoodRow" type="HBoxContainer" parent="VBoxContainer"]
+[node name="Play" type="Button" parent="VBoxContainer/Buttons" unique_id=1005367882]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "Play"
+expand_icon = true
+
+[node name="FoodRow" type="HBoxContainer" parent="VBoxContainer" unique_id=1678300384]
 custom_minimum_size = Vector2(720, 0)
 layout_mode = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="VBoxContainer/FoodRow"]
+[node name="Label" type="Label" parent="VBoxContainer/FoodRow" unique_id=1646724886]
 custom_minimum_size = Vector2(81, 0)
 layout_mode = 2
 text = "Food"
 horizontal_alignment = 2
 
-[node name="FoodBar" type="ProgressBar" parent="VBoxContainer/FoodRow"]
+[node name="FoodBar" type="ProgressBar" parent="VBoxContainer/FoodRow" unique_id=1678316917]
 custom_minimum_size = Vector2(600, 24)
 layout_mode = 2
 theme_override_styles/fill = SubResource("StyleBoxFlat_55vvm")
@@ -72,18 +83,18 @@ value = 100.0
 rounded = true
 show_percentage = false
 
-[node name="CleanRow" type="HBoxContainer" parent="VBoxContainer"]
+[node name="CleanRow" type="HBoxContainer" parent="VBoxContainer" unique_id=1442401221]
 custom_minimum_size = Vector2(720, 0)
 layout_mode = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="VBoxContainer/CleanRow"]
+[node name="Label" type="Label" parent="VBoxContainer/CleanRow" unique_id=200256485]
 custom_minimum_size = Vector2(81, 0)
 layout_mode = 2
 text = "Clean"
 horizontal_alignment = 2
 
-[node name="CleanBar" type="ProgressBar" parent="VBoxContainer/CleanRow"]
+[node name="CleanBar" type="ProgressBar" parent="VBoxContainer/CleanRow" unique_id=1945240594]
 custom_minimum_size = Vector2(600, 24)
 layout_mode = 2
 theme_override_styles/fill = SubResource("StyleBoxFlat_ru2eq")
@@ -92,18 +103,18 @@ value = 100.0
 rounded = true
 show_percentage = false
 
-[node name="HappinessRow" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HappinessRow" type="HBoxContainer" parent="VBoxContainer" unique_id=161809791]
 custom_minimum_size = Vector2(720, 0)
 layout_mode = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="VBoxContainer/HappinessRow"]
+[node name="Label" type="Label" parent="VBoxContainer/HappinessRow" unique_id=988309370]
 custom_minimum_size = Vector2(81, 0)
 layout_mode = 2
 text = "Happiness"
 horizontal_alignment = 2
 
-[node name="HappinessBar" type="ProgressBar" parent="VBoxContainer/HappinessRow"]
+[node name="HappinessBar" type="ProgressBar" parent="VBoxContainer/HappinessRow" unique_id=2088880414]
 custom_minimum_size = Vector2(600, 24)
 layout_mode = 2
 theme_override_styles/fill = SubResource("StyleBoxFlat_8rklr")
@@ -112,9 +123,10 @@ value = 100.0
 rounded = true
 show_percentage = false
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=887238797]
 
 [connection signal="gui_input" from="VBoxContainer/Rock" to="." method="_on_rock_gui_input"]
 [connection signal="pressed" from="VBoxContainer/Buttons/Feed" to="." method="_on_feed_pressed"]
 [connection signal="pressed" from="VBoxContainer/Buttons/Clean" to="." method="_on_clean_pressed"]
+[connection signal="pressed" from="VBoxContainer/Buttons/Play" to="." method="_on_clean_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
